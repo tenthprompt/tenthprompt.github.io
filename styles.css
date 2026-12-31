@@ -196,6 +196,9 @@ table.data th, table.data td { text-align: left; vertical-align: top; padding: 0
 table.data thead th { border-top: 0; font-weight: 600; font-size: 0.88rem; color: var(--ink-soft); padding-bottom: 0.45rem; }
 table.data tbody th { font-weight: 800; white-space: nowrap; }
 table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data .nowrap, .nowrap { white-space: nowrap; }
+table.findings { min-width: 31rem; }
+table.findings td:nth-child(3) { min-width: 13rem; }
 table.data-narrow { max-width: 30rem; }
 .roster tbody th { width: 11rem; white-space: normal; }
 
@@ -303,3 +306,12 @@ table.data-narrow { max-width: 30rem; }
   .band-grid > h2, .finding-side { position: static; }
   .finding, .transcript { break-inside: avoid; }
 }
+
+/* The findings table on phones: drop the last column so the finding text fits without sideways scrolling. */
+@media (max-width: 40rem) {
+  table.findings { min-width: 0; }
+  table.findings td:nth-child(3) { min-width: 0; }
+  table.findings th:nth-child(4), table.findings td:nth-child(4) { display: none; }
+  table.findings th, table.findings td { padding-right: 0.7rem; }
+}
+
